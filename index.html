@@ -468,6 +468,88 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0}
 #wmsv-root #wmsv-tooltip .tr span{color:#c9d1d9}
 #wmsv-root #wmsv-gname-badge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#161b22cc;border:1px solid #30363d;border-radius:20px;padding:4px 16px;font-size:11px;color:#8b949e;pointer-events:none}
 .l-logo-box{width:fit-content;height:auto;padding:8px 16px;white-space:nowrap;line-height:1.2}
+
+.cr-lbl,.cr-stat{background:var(--bg-1)}
+
+/* ═══ CELULAR ═══ */
+.only-m{display:none}
+@media(max-width:760px){
+  .only-m{display:inline}.only-d{display:none}
+  .shell{display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,1fr) auto;height:100vh;height:100dvh}
+  .sidebar{display:contents}
+  .sb-logo{grid-area:1/1;padding:10px 14px;background:var(--bg-1)}
+  .sb-footer{grid-area:1/2;display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:none;border-bottom:1px solid var(--border);background:var(--bg-1)}
+  .sb-user{padding:0;background:none}
+  .sb-uname{display:none}
+  .sb-urole{gap:4px}
+  .theme-toggle{width:40px;height:36px;margin:0;padding:0;font-size:0;gap:0}
+  .theme-toggle .theme-ico{font-size:16px}
+  .sb-urole .btn{min-height:36px}
+  .main{grid-area:2/1/3/3;min-width:0;padding:18px 14px 24px}
+  .sb-nav{grid-area:3/1/4/3;display:flex;gap:2px;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--bg-1);border-top:1px solid var(--border)}
+  .nav-sep{display:none}
+  .nav-btn{flex:1 1 0;min-width:0;min-height:48px;flex-direction:column;justify-content:center;gap:3px;padding:5px 1px;margin:0;font-size:10.5px;text-align:center;white-space:nowrap}
+  .nav-btn .ni{font-size:16px;line-height:1}
+
+  .ph{flex-wrap:wrap}
+  .kpi-row{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px}
+  .kpi-sub,.obar-lbl{color:var(--text-2)}
+  .gg{grid-template-columns:1fr;gap:10px}
+  .card{padding:16px}.card.card-0{padding:0}
+  .g4{grid-template-columns:minmax(0,1fr)!important}
+  .imp-grid{grid-template-columns:minmax(0,1fr)}
+  .imp-drop{padding:18px 14px}
+  .inp,.sb input,#map-srch{font-size:16px!important}
+  .tab{min-height:38px}
+
+  /* relatorio */
+  .rep-filt .sb{flex:1 1 100%}
+  .rep-filt select.inp{flex:1 1 0;width:auto!important;min-width:0}
+  .rep-pag{flex-wrap:wrap;gap:10px}
+  /* o endereco ja traz galpao, corredor, posicao e nivel */
+  .rep-tb th:nth-child(n+2):nth-child(-n+5),.rep-tb td:nth-child(n+2):nth-child(-n+5){display:none}
+  .rep-tb td{padding:11px 9px}
+  .rep-tb code{white-space:nowrap}
+  .rep-tb td:nth-child(6){max-width:170px!important}
+  .ov{padding:12px}
+  .modal{padding:18px 14px;max-height:86vh}
+
+  /* mapa 2D */
+  .map-shell{height:auto!important}
+  .map-ctrl{padding:12px}
+  .map-ctrl-sep{display:none}
+  .map-ctrl .sb{max-width:none!important;flex:1 1 100%}
+  .lvl-pill{min-height:32px;padding:4px 11px}
+  .zm{width:36px;height:34px}
+  .zoom-btns{align-items:center}
+  .map-body{flex-direction:column;overflow:visible}
+  .map-grid-wrap{flex:none;height:56vh;padding:0 10px 10px}
+  .cr-lbl,.pos-hdr-pad,.aisle-pad{min-width:56px;width:56px}
+  .cr-lbl{background:var(--bg-1)}
+  .cr-stat{position:static}
+  .map-sidebar{width:100%;min-width:0;border-left:none;border-top:1px solid var(--border)}
+  .map-sidebar-body{flex:none;max-height:230px}
+  .cs-row{min-height:36px}
+
+  /* mapa 3D */
+  #wmsv-mount{height:auto!important}
+  #wmsv-root,#wmsv-root #wmsv-app{height:auto}
+  #wmsv-root #wmsv-topbar{height:auto;padding:10px 12px}
+  #wmsv-root #wmsv-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+  #wmsv-root .kpi{padding:7px 10px}
+  #wmsv-root #wmsv-content{flex-direction:column;overflow:visible}
+  #wmsv-root #wmsv-vwrap{order:1;flex:none;height:44vh;min-height:270px;touch-action:none}
+  #wmsv-root #wmsv-sidebar{order:2;width:100%;border-right:none;border-top:1px solid #30363d}
+  #wmsv-root #wmsv-detail{order:1;border-top:none;padding:12px;max-height:none}
+  #wmsv-root .drow{font-size:12px;padding:5px 0}
+  #wmsv-root .drow span{max-width:210px}
+  #wmsv-root #wmsv-gtabs{order:2;flex:none;display:grid;grid-template-columns:1fr 1fr;overflow:visible;border-top:1px solid #30363d}
+  #wmsv-root #wmsv-legend{order:3;display:flex;flex-wrap:wrap;gap:4px 14px}
+  #wmsv-root #wmsv-srch{left:8px}
+  #wmsv-root #wmsv-srch input{flex:1;min-width:0;width:auto;font-size:16px}
+  #wmsv-root #wmsv-hud{top:48px;color:#8b949e}
+}
 </style>
 </head>
 <body>
@@ -980,7 +1062,7 @@ function sidebarHTML(){
     {id:'maps',i:'▦',l:'Galpão'},
     {id:'maps3d',i:'⬢',l:'Galpão 3D'},
     {id:'report',i:'≡',l:'Relatório'},
-    ...(S.user.role==='admin'?[{id:'admin',i:'⚙',l:'Administração'}]:[]),
+    ...(S.user.role==='admin'?[{id:'admin',i:'⚙',l:'<span class="only-d">Administração</span><span class="only-m">Admin</span>'}]:[]),
   ];
   return `<nav class="sidebar">
     <div class="sb-logo">
@@ -1115,6 +1197,7 @@ function initChart(){
     },
     options:{
       responsive:true,
+      ...(window.matchMedia("(max-width:760px)").matches?{aspectRatio:1.25}:{}),
       plugins:{
         legend:{labels:{color:'#8892A4',boxRadius:3,padding:14,font:{size:11}}},
         tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fnum(c.parsed.y)}}
@@ -1557,7 +1640,7 @@ function maps3dHTML(){
   return `
   <div class="ph" style="margin-bottom:14px">
     <div class="ph-title">Galpão 3D · WMS Vision</div>
-    <div class="ph-sub">Renderização WebGL · Arrastar = girar &nbsp;|&nbsp; Scroll = zoom &nbsp;|&nbsp; Clique = detalhe</div>
+    <div class="ph-sub"><span class="only-d">Renderização WebGL · Arrastar = girar &nbsp;|&nbsp; Scroll = zoom &nbsp;|&nbsp; Clique = detalhe</span><span class="only-m">Toque em uma posição para ver o detalhe</span></div>
   </div>
   <div id="wmsv-mount" style="height:calc(100vh - 130px)"></div>`;
 }
@@ -1586,7 +1669,7 @@ function reportHTML(){
     <div class="ph-title">Relatório de Estoque</div>
     <div class="ph-sub">${fnum(tot)} registros · ${esc(d.meta.data)}</div>
   </div>
-  <div class="flex gap3 mb4" style="flex-wrap:wrap">
+  <div class="flex gap3 mb4 rep-filt" style="flex-wrap:wrap">
     <div class="sb">
       <span class="c3">🔍</span>
       <input type="text" placeholder="Buscar endereço, produto..."
@@ -1605,7 +1688,7 @@ function reportHTML(){
   </div>
   <div class="card card-0">
     <div class="tw">
-      <table>
+      <table class="rep-tb">
         <thead><tr>
           <th>Endereço</th><th>Galpão</th><th>Corr.</th>
           <th>Pos.</th><th>Nív.</th><th>Produto</th>
@@ -1627,7 +1710,7 @@ function reportHTML(){
         </tbody>
       </table>
     </div>
-    <div class="flex items-c jc-sb" style="padding:12px 16px;border-top:1px solid var(--border);font-size:.75rem">
+    <div class="flex items-c jc-sb rep-pag" style="padding:12px 16px;border-top:1px solid var(--border);font-size:.75rem">
       <span class="c2">Mostrando ${fnum(pg*S.rPsz+1)}–${fnum(Math.min((pg+1)*S.rPsz,tot))} de ${fnum(tot)}</span>
       <div class="flex gap2">
         <button class="btn btn-g btn-sm" onclick="rPage(${pg-1})" ${pg===0?'disabled':''}>← Anterior</button>
@@ -1637,7 +1720,11 @@ function reportHTML(){
     </div>
   </div>`;
 }
-function rSearch(v){ S.rSearch=v; S.rPage=0; document.getElementById('MC').innerHTML=reportHTML(); }
+function rSearch(v){
+  const pos=document.getElementById('rsch')?.selectionStart??v.length;
+  S.rSearch=v; S.rPage=0; document.getElementById('MC').innerHTML=reportHTML();
+  const inp=document.getElementById('rsch'); inp.focus(); inp.setSelectionRange(pos,pos);
+}
 function rFilt(k,v){ S.rFilt[k]=v; S.rPage=0; document.getElementById('MC').innerHTML=reportHTML(); }
 function rClear(){ S.rSearch=''; S.rFilt={g:'',gr:''}; S.rPage=0; document.getElementById('MC').innerHTML=reportHTML(); }
 function rPage(p){ S.rPage=p; document.getElementById('MC').innerHTML=reportHTML(); }
@@ -1951,10 +2038,20 @@ function setupEvents(cvs,wrap){
     e.preventDefault();
   },{passive:false});
   // touch
-  let t0;
-  wrap.addEventListener('touchstart',e=>{if(e.touches.length===1){orb.dragging=true;t0=e.touches[0];}},{passive:true});
-  wrap.addEventListener('touchend',()=>orb.dragging=false);
+  let t0,pinch=0;
+  const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  wrap.addEventListener('touchstart',e=>{
+    if(e.touches.length===1){orb.dragging=true;t0=e.touches[0];}
+    else if(e.touches.length===2){orb.dragging=false;pinch=dist(e);}
+  },{passive:true});
+  wrap.addEventListener('touchend',()=>{orb.dragging=false;pinch=0;});
   wrap.addEventListener('touchmove',e=>{
+    if(e.touches.length===2&&pinch){
+      const d=dist(e);
+      orb.radius=Math.max(5,Math.min(180,orb.radius*pinch/d));
+      pinch=d;applyOrbit();
+      return;
+    }
     if(orb.dragging&&e.touches.length===1){
       const t=e.touches[0];
       orb.theta-=(t.clientX-t0.clientX)*0.007;
@@ -2342,7 +2439,8 @@ function rafLoop(){
     <div id="wmsv-vwrap">
       <canvas id="wmsv-cvs"></canvas>
       <div id="wmsv-hud">
-        <div>🖱 Arrastar = girar &nbsp;|&nbsp; Scroll = zoom &nbsp;|&nbsp; Clique = detalhe</div>
+        <div class="only-d">🖱 Arrastar = girar &nbsp;|&nbsp; Scroll = zoom &nbsp;|&nbsp; Clique = detalhe</div>
+        <div class="only-m">Arraste para girar · Dois dedos para zoom</div>
       </div>
       <div id="wmsv-srch">
         <input type="text" id="wmsv-sinput" placeholder="Buscar endereço / produto...">
