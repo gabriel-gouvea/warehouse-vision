@@ -385,7 +385,14 @@ tbody td{padding:7px 11px;color:var(--text-1)}
 .l-title{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:3px}
 .l-sub{font-size:.75rem;color:var(--text-2)}
 .lerr{background:var(--red-a);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-sm);padding:9px 12px;color:var(--red);font-size:.78rem;margin-bottom:14px;display:none}
-.lfoot{text-align:center;margin-top:16px;font-size:.7rem;color:var(--text-3)}
+.lfoot{text-align:center;margin-top:16px;font-size:.78rem;line-height:1.7;color:var(--text-2)}
+.lfoot code{color:var(--text-1);font-size:.78rem}
+.lpage{height:100vh;height:100dvh;min-height:0;overflow-x:hidden;overflow-y:auto;padding:16px;align-items:flex-start}.lcard{margin:auto}
+.lnote{text-align:center;margin-top:8px;font-size:.75rem;color:var(--text-2)}
+.lsep{display:flex;align-items:center;gap:10px;margin:22px 0 16px;font-size:.75rem;color:var(--text-2)}
+.lsep::before,.lsep::after{content:"";flex:1;height:1px;background:var(--border)}
+.lbtn-sec{background:transparent;border:1px solid var(--border-1);color:var(--text-1)}
+.lbtn-sec:hover{border-color:var(--orange)}
 
 /* MISC */
 .obar-sm{height:5px;background:var(--bg-3);border-radius:3px;overflow:hidden}
@@ -911,22 +918,37 @@ function loginHTML(){
       <div class="l-title">Sistema de Ocupação</div>
       <div class="l-sub">Warehouse Management System</div>
     </div>
+    <button class="btn btn-p btn-lg" id="ldemo" type="button">Entrar na demonstração</button>
+    <div class="lnote">Sem senha e com dados fictícios</div>
+    <div class="lsep">ou entre com usuário e senha</div>
     <div id="lerr" class="lerr">Usuário ou senha incorretos.</div>
     <div class="fg"><label class="lbl">Usuário</label>
       <input class="inp" id="lu" type="text" placeholder="admin ou viewer" autocomplete="username"></div>
     <div class="fg"><label class="lbl">Senha</label>
       <input class="inp" id="lp" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-    <button class="btn btn-p btn-lg" id="lbtn">
+    <button class="btn btn-lg lbtn-sec" id="lbtn">
       <span id="lbtn-t">Entrar</span>
       <span class="spin" id="lspin"></span>
     </button>
-    <div class="lfoot">Demonstração com dados fictícios<br>Acesso: admin ou viewer / demo1234</div>
+    <div class="lfoot"><code>admin</code> acesso completo · <code>viewer</code> só consulta<br>Senha dos dois: <code>demo1234</code></div>
   </div></div>`;
 }
 function bindLogin(){
   document.getElementById('lbtn').addEventListener('click',doLogin);
   document.getElementById('lp').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
-  document.getElementById('lu').focus();
+  document.getElementById('ldemo').addEventListener('click',enterDemo);
+}
+async function openSession(u,usr,base){
+  S.baseData=base;
+  S.data=(await loadImported())||cloneData(S.baseData);
+  S.user={u,role:usr.role,name:usr.name};
+  const ids=warehouseIds(); if(!ids.includes(S.mapG)) S.mapG=ids[0]||'';
+  S.page='dashboard'; render();
+}
+// Entrada rápida para quem só quer conhecer o sistema.
+async function enterDemo(){
+  document.getElementById('ldemo').disabled=true;
+  await openSession('admin',USERS.admin,buildDemoData());
 }
 async function doLogin(){
   const u=document.getElementById('lu').value.trim().toLowerCase();
@@ -942,11 +964,7 @@ async function doLogin(){
     const usr=(auth.users&&auth.users[u])?{...USERS[u],...auth.users[u]}:USERS[u]; if(!usr) throw 0;
     const h=await sha256hex(p); if(h!==usr.hash) throw 0;
     const base=(usr.local&&auth.data)?cloneData(auth.data):buildDemoData();
-    S.baseData=base;
-    S.data=(await loadImported())||cloneData(S.baseData);
-    S.user={u,role:usr.role,name:usr.name};
-    const ids=warehouseIds(); if(!ids.includes(S.mapG)) S.mapG=ids[0]||'';
-    S.page='dashboard'; render();
+    await openSession(u,usr,base);
   } catch(e){
     document.getElementById('lerr').style.display='block';
     document.getElementById('lbtn-t').textContent='Entrar';

@@ -2,7 +2,7 @@
 
 Sistema web para visualizar a ocupação de armazéns: indicadores, mapa 2D, mapa 3D e relatório de estoque a partir de uma planilha Excel.
 
-**[Testar online](https://gabriel-gouvea.github.io/warehouse-vision/)** (acesso: `admin` ou `viewer`, senha `demo1234`)
+**[Testar online](https://gabriel-gouvea.github.io/warehouse-vision/)** (clique em "Entrar na demonstração", sem senha)
 
 > Versão de demonstração. Todos os galpões, clientes, produtos, lotes e quantidades são fictícios.
 
